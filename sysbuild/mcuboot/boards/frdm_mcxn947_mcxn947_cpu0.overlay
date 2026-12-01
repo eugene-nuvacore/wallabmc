@@ -6,7 +6,7 @@
  * wallabmc lives.
  */
 / {
-	chosen {
-		zephyr,code-partition = &boot_partition;
-	};
+    chosen {
+        zephyr,code-partition = &boot_partition;
+    };
 };

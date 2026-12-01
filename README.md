@@ -31,6 +31,7 @@ WallaBMC currently supports the following hardware platforms:
 | **STM32 Nucleo F767ZI** | nucleo_f767zi | ARM Cortex-M7 development board (standalone, no host CPU) |
 | **STM32 Nucleo F767ZI as Atlantis** | nucleo_f767zi/stm32f767xx/atlantis | Nucleo F767ZI limited to the flash, RAM and flash layout of the Atlantis STM32F746 |
 | **STM32 Nucleo F756ZG** | nucleo_f756zg | ARM Cortex-M7 development board (standalone, no host CPU) |
+| **NXP FRDM-MCXN947** | frdm_mcxn947/mcxn947/cpu0 | Arm Cortex-M33 development board with Ethernet (standalone, no host CPU); no persistent storage yet |
 | **Seeed Studio XIAO ESP32-C6** | xiao_esp32c6/esp32c6/hpcore | RISC-V, Wi-Fi 6, on a 21×17.5 mm board with USB-C; BMC console over USB Serial/JTAG (see [below](#seeed-xiao-esp32-c6)) |
 | **qemu** | qemu_cortex_m3 | see [run_qemu_ci.py](scripts/run_qemu_ci.py) |
 

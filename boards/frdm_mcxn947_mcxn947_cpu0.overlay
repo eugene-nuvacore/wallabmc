@@ -1,59 +1,35 @@
 // NXP FRDM-MCXN947
+//
+// No host is wired to the devkit: the RGB LED stands in for host power
+// (green) and reset (red), and the host console is the Arduino-header
+// UART (flexcomm2_lpuart2, D0/D1). The board's cpu0 devicetree already
+// enables Ethernet, the RTC, that UART, SW2 and the green and red LEDs.
 
 / {
-	chosen {
-		zephyr,rtc = &rtc;
-	};
+    chosen {
+        zephyr,rtc = &rtc;
+    };
 
-	aliases {
-		status-led = &blue_led;
-		power-gpio-1 = &green_led;
-		reset-gpio-1 = &red_led;
-		reset-button = &user_button_2;
+    power_rails: power-rails {
+        host: host {
+            compatible = "wallabmc,power-rail";
+            enable = <&green_led>;
+        };
+    };
 
-		/*
-		 * No physical "host" is wired to this devkit. Route the
-		 * host console bridge to the Arduino-header UART
-		 * (flexcomm2_lpuart2 / D0-D1) so it's available if a real
-		 * host's serial console is wired up later.
-		 */
-		host-console-uart = &flexcomm2_lpuart2;
-	};
-};
+    power_sequencer: power-sequencer {
+        compatible = "wallabmc,power-sequencer";
+        power-on-sequence = <&host>;
+    };
 
-&red_led {
-	status = "okay";
-};
-
-&green_led {
-	status = "okay";
+    aliases {
+        status-led = &blue_led;
+        reset-gpio-1 = &red_led;
+        reset-button = &user_button_2;
+        host-console-uart = &flexcomm2_lpuart2;
+    };
 };
 
 &blue_led {
-	status = "okay";
-};
-
-&user_button_2 {
-	status = "okay";
-};
-
-&rtc {
-	status = "okay";
-};
-
-&flexcomm2_lpuart2 {
-	status = "okay";
-};
-
-/* On-board LAN8741 PHY + RJ45 (disabled by default in the base board dts) */
-&enet_mdio {
-	status = "okay";
-};
-
-&phy {
-	status = "okay";
-};
-
-&enet_mac {
-	status = "okay";
+    status = "okay";
 };

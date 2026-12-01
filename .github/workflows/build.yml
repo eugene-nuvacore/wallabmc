@@ -39,6 +39,8 @@ jobs:
             name: nucleo_f767zi_atlantis
           - board: nucleo_f756zg
             name: nucleo_f756zg
+          - board: frdm_mcxn947/mcxn947/cpu0
+            name: frdm_mcxn947
           - board: hifive_premier_p550_mcu
             name: hifive_premier_p550_mcu
           - board: atlantis_slt_mcu
