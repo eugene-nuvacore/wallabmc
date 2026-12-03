@@ -3,6 +3,16 @@
 
 list(APPEND BOARD_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
 
+macro(app_set_runner_args)
+  if(BOARD STREQUAL "frdm_mcxn947")
+    # LinkServer otherwise resets the core alone (a soft reset) to start an
+    # image, leaving peripherals running. "system" resets the whole chip and
+    # stalls the core in the boot ROM, so a GDB "monitor reset" halts before
+    # any flash code has run.
+    board_runner_args(linkserver "--override=/debug/reset=system")
+  endif()
+endmacro()
+
 cmake_minimum_required(VERSION 3.20.0)
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(wallabmc)
